@@ -78,12 +78,14 @@
   .brand-head{display:flex; align-items:baseline; gap:12px; margin-bottom:16px}
   .brand-head h3{font-family:var(--display); font-weight:600; font-size:22px; margin:0; display:flex; align-items:center; gap:10px}
   .brand-head h3 i{width:10px; height:10px; border-radius:50%; background:var(--dot)}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  .brand-head{align-items:center}
   .brand-head .meta{font-family:var(--mono); font-size:11.5px; color:var(--dim)}
   /* Brand logos sit on a white tile so mixed source backgrounds read the same on black */
   .logo{display:inline-flex; align-items:center; justify-content:center; flex:none}
   .logo img, .media .logo img{width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; display:block}
-  .logo.in-head{width:76px; height:48px}
-  .logo.in-chip{width:34px; height:20px; margin:-3px 0 -3px -4px}
+  .logo.in-head{width:190px; height:100px; justify-content:flex-start}
+  .logo.in-chip{width:44px; height:26px; margin:-3px 0 -3px -4px}
   .logo.on-card{position:absolute; top:10px; right:10px; width:68px; height:42px; filter:drop-shadow(0 1px 2px rgba(0,0,0,.85)) drop-shadow(0 0 10px rgba(0,0,0,.55))}
   .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:20px 18px}
 
@@ -247,7 +249,7 @@
       return `<section class="year" id="y${y}">
         <div class="year-head"><h2>${y}</h2><span class="meta">${pl(yc.length,'title')} · ${pl(sum(yc, c => c.c),'placement')} · <b>${fmt(uimp(yc))}</b> impressions</span></div>
         ${bs.map(b => { const bc = yc.filter(c => c.b === b); return `<div class="brand">
-          <div class="brand-head"><h3 style="--dot:${DOTS[b] || 'var(--gold)'}">${logo(b, 'in-head')}${esc(b)}</h3><span class="meta">${pl(bc.length,'title')} · ${pl(sum(bc, c => c.c),'placement')}</span></div>
+          <div class="brand-head"><h3 style="--dot:${DOTS[b] || 'var(--gold)'}">${logo(b, 'in-head')}<span class="sr">${esc(b)}</span></h3><span class="meta">${pl(bc.length,'title')} · ${pl(sum(bc, c => c.c),'placement')}</span></div>
           <div class="grid">${bc.map(card).join('')}</div></div>`; }).join('')}
       </section>`;
     }).join('');
