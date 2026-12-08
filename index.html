@@ -33,10 +33,13 @@
 
   /* Masthead */
   header.mast{padding-block:48px 36px; border-bottom:1px solid var(--line)}
-  .brand-row{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px}
+  .brand-row{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:28px}
   .smg{height:34px; width:auto; display:block}
   .client{font-family:var(--display); font-weight:600; font-size:22px; letter-spacing:.01em; display:flex; align-items:baseline; gap:10px}
   .client .x{font-style:italic; color:var(--gold); font-size:16px}
+  .client{align-items:center}
+  .client-logo{height:120px; width:auto; display:block; filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+  @media (max-width:480px){ .client-logo{height:72px} }
   h1{font-family:var(--display); font-weight:600; font-size:clamp(34px,5.4vw,58px); line-height:1.04; letter-spacing:-.01em; margin:0 0 14px; text-wrap:balance}
   h1 em{font-style:italic; font-weight:500; color:var(--gold-soft)}
   .tagline{font-size:15px; line-height:1.6; color:var(--dim); max-width:60ch; margin:0 0 26px}
@@ -124,9 +127,9 @@
   <div class="inner">
     <div class="brand-row">
       <img class="smg" src="assets/smg-logo.png" alt="SMG Entertainment">
-      <div class="client"><span class="x">for</span> Frito-Lay</div>
+      <div class="client"><img class="client-logo" src="assets/fritolay-logo.png" alt="Frito-Lay"></div>
     </div>
-    <h1>Frito-Lay in <em>Entertainment</em></h1>
+    <h1>In <em>Entertainment</em></h1>
     <p class="tagline">Every title the SMG entertainment team placed Frito-Lay brands in across seven campaign years, 2019 to 2025, sorted by year and then by brand, with the verified on-screen moments behind each one. <em>Driven by culture. Placed with purpose.</em></p>
     <div class="stats" id="stats"></div>
   </div>
