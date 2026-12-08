@@ -120,6 +120,17 @@
   .empty{padding:48px 0; color:var(--dim); font-size:14px}
   footer{border-top:1px solid var(--line); padding-block:24px 40px}
   footer .inner{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--dim)}
+  /* stats and filters centred on the page */
+  .stats{justify-content:center; gap:14px 44px; margin-top:8px}
+  .stat{align-items:center; text-align:center}
+  .years{justify-content:safe center}
+  .bar .row2{flex-direction:column; align-items:center}
+  .chips{justify-content:center; flex:0 1 auto}
+  .search{flex:none; width:min(420px,100%)}
+  .yr{font-family:var(--display); font-size:22px; font-weight:600; letter-spacing:.02em; padding:6px 14px 8px}
+  .yr[data-y="all"]{font-size:15px; font-family:var(--mono); font-weight:500; letter-spacing:.08em}
+  .years{gap:8px; align-items:center}
+  @media (max-width:480px){ .yr{font-size:18px; padding:4px 8px 6px} .years{flex-wrap:wrap; justify-content:center; gap:2px 4px; overflow:visible} .yr[data-y="all"]{flex-basis:100%} }
   @media (max-width:480px){ header.mast{padding-block:32px 28px} .search{flex:1 1 100%} }
 </style>
 
